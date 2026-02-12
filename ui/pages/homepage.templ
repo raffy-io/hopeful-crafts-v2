@@ -1,0 +1,85 @@
+package pages
+
+import "hopefulcraftsv2/ui/components"
+import "hopefulcraftsv2/internal/db"
+
+templ HomeIndex(data db.Homepage) {
+	@components.Layout("Welcome") {
+		<section class="grid place-items-center h-dvh relative text-slate-50" x-data="{ shown: false }" x-intersect="shown = true">
+			<img class="absolute top-0 left-0 right-0 z-10 h-full w-full object-cover" src={ data.HeroImage } alt={ data.HeroImageAlt }/>
+			<div class="bg-dark-overlay absolute top-0 left-0 right-0 h-full w-full z-20"></div>
+			<div class="relative z-20 text-center" x-cloak x-show="shown" x-transition.opacity.duration.1200ms>
+				<h1 class="font-black text-8xl mb-4 tracking-tight">{ data.HeroHeading }</h1>
+				<h6 class="text-3xl font-light mb-4">{ data.HeroSubheading }</h6>
+				<a
+					href="/"
+					class="px-5 py-2.5 relative rounded-xs group overflow-hidden font-medium bg-red-600 text-red-50 inline-block"
+				>
+					<span
+						class="absolute top-0 left-0 flex w-full h-0 mb-0 transition-all duration-200 ease-out transform translate-y-0 bg-yellow-400 group-hover:h-full opacity-90"
+					></span>
+					<span class="relative group-hover:text-yellow-50 capitalize">see products</span>
+				</a>
+			</div>
+		</section>
+	}
+}
+
+templ HomeEdit(data db.Homepage, errors map[string]string) {
+	@components.Layout("Edit Homepage") {
+		<section class="grid place-items-center h-dvh relative p-5">
+			<form
+				class="shadow-lg p-4 w-full md:w-2/3 lg:w-1/3"
+				action="/admin/homepage/upsert"
+				method="POST"
+				enctype="multipart/form-data"
+				x-data="{ loading: false }"
+				@submit="loading = true"
+			>
+				<h2 class="font-bold text-3xl mb-4">Edit Homepage</h2>
+				<div class="flex flex-col mb-2">
+					<label for="hero_image" class="capitalize font-semibold mb-1">upload an image</label>
+					<input class="bg-slate-200 text-sm" id="hero_image" type="file" name="hero_image" accept="image/*"/>
+					if errors["hero_image"] != "" {
+						<p class="text-xs text-red-500">{ errors["hero_image"] }</p>
+					}
+				</div>
+				<div class="flex flex-col">
+					<label for="hero_image_alt" class="capitalize font-semibold mb-1">image description</label>
+					<input class="bg-slate-200 text-sm" id="hero_image_alt mb-2" type="text" name="hero_image_alt" value={ data.HeroImageAlt }/>
+					if errors["hero_image_alt"] != "" {
+						<p class="text-xs text-red-500">{ errors["hero_image_alt"] }</p>
+					}
+				</div>
+				<div class="flex flex-col">
+					<label for="hero_heading" class="capitalize font-semibold mb-1">heading</label>
+					<input class="bg-slate-200 text-sm" id="hero_heading" type="text" name="hero_heading" value={ data.HeroHeading }/>
+					if errors["hero_heading"] != "" {
+						<p class="text-xs text-red-500">{ errors["hero_heading"] }</p>
+					}
+				</div>
+				<div class="flex flex-col">
+					<label for="hero_subheading" class="capitalize font-semibold mb-1">subheading</label>
+					<input class="bg-slate-200 text-sm" id="hero_subheading" type="text" name="hero_subheading" value={ data.HeroSubheading }/>
+					if errors["hero_subheading"] != "" {
+						<p class="text-xs text-red-500">{ errors["hero_subheading"] }</p>
+					}
+				</div>
+				<button
+					type="submit"
+					class="mt-4 px-5 py-1 relative rounded-xs group overflow-hidden font-medium bg-blue-600 text-blue-50 inline-block transition-opacity"
+					:disabled="loading"
+					:class="loading? 'opacity-20 cursor-not-allowed' : 'cursor-pointer' "
+				>
+					<span
+						class="absolute top-0 left-0 flex w-full h-0 mb-0 transition-all duration-200 ease-out transform translate-y-0 bg-green-500 group-hover:h-full opacity-90"
+					></span>
+					<span
+						class="relative group-hover:text-green-50 capitalize"
+						x-text="loading ? 'Updating...' : 'Edit'"
+					></span>
+				</button>
+			</form>
+		</section>
+	}
+}

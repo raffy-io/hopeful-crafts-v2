@@ -1,0 +1,24 @@
+package components
+
+templ Layout(title string) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<link rel="stylesheet" href="/static/css/style.css"/>
+			// alpine intersect
+			<script src="/static/js/intersect.min.js" defer></script>
+			// alpine core
+			<script src="/static/js/alpine.min.js" defer></script>
+			<title>{ title }</title>
+		</head>
+		<body>
+			<header></header>
+			<main>
+				{ children... }
+			</main>
+			<footer></footer>
+		</body>
+	</html>
+}

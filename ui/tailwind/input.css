@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* This is where you define your custom fonts in Tailwind v4 */
+  /* --font-display: "Caprasimo", serif; */
+  --font-sans: "Poppins", sans-serif;
+  /* Use the --background-image-* prefix for gradients */
+  --background-image-split-gradient: linear-gradient(
+    120deg,
+    rgba(245, 242, 237, 1) 0%,
+    rgba(245, 242, 237, 1) 50%,
+    #f7f7f7 50%
+  );
+
+  --background-image-dark-overlay: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.4)
+  );
+}
+
+[x-cloak] {
+  display: none !important;
+}
